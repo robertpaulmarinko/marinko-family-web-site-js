@@ -10,6 +10,10 @@ To start run
 
 ```npm run dev```
 
+Note that browsers will normally give CORS errors when running locally.  To fix, can run Chrome with CORS checking turned off using a path like
+
+```"C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="C://Chrome dev session" --disable-web-security```
+
 
 ## Deploying to AWS
 
