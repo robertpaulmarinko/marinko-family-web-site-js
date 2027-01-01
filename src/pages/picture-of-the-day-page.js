@@ -149,11 +149,24 @@ export class PictureOfTheDayPage {
         videoOfTheDayResponse.videos.forEach((videoOfTheDay) => {
             const videoCard = document.createElement('video-card');
             videoCard.setAttribute('video', `https://d2ovun8sk9llvq.cloudfront.net/${videoOfTheDay.streamKey}`);
-            videoCard.setAttribute('caption', videoOfTheDay.description);
+            videoCard.setAttribute('caption', this.formatVideoDescription(videoOfTheDay.originalKey));
             containerElement.appendChild(videoCard);
         });
     }
 
+    /**
+     * Takes the file key and formats it into a more readable description
+     * @param {*} originalKey - the full file path
+     * @returns - the formated description
+     */
+    formatVideoDescription(originalKey) {
+        return originalKey
+                .slice(5) // remove 1st 5 characters which are normally the year
+                .replaceAll('-', ' ')
+                .replaceAll('_', ' ')
+                .replaceAll('/', ' ')
+                .replaceAll('.mp4', '');
+    }
 }
 
 /**
