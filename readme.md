@@ -21,6 +21,10 @@ Web site files are in a S3 bucket call www.marinkofamily.com.
 
 Run the `./deploy.ps1` PowerShell file to upload files to the bucket
 
+If an error appears about scripting being disabled, run this command
+
+```Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process```
+
 ## Web Components Resources
 
 [Mozilla Web Component Documentation](https://developer.mozilla.org/en-US/docs/Web/Web_Components)
